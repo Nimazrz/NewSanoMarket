@@ -1,11 +1,18 @@
-<div align="center">
+🛍️ Django E-commerce Website named sanomarket
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A full-featured e-commerce project built with Django, providing functionality for user registration, product management, shopping cart, order placement, discounts, product categorization, filtering, search, and user comments.
 
-  <h1>Built with AI Studio</h2>
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+🚀 Features
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+- ✅ User registration and login
+- ✅ Add, edit, and delete products by authenticated users
+- ✅ View product list and detailed product pages
+- ✅ Apply **discounts** on products
+- ✅ Categorize products
+- ✅ **Filter** products by category, price, and discount
+- ✅ **Search** for products by name or description
+- ✅ Add products to **shopping cart**
+- ✅ Place **orders** and simulate purchase flow
+- ✅ Submit **comments** for each product
+- ✅ Manage products and orders via Django **admin panel**

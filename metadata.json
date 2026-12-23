@@ -1,0 +1,5 @@
+{
+  "name": "SanoMarket",
+  "description": "E-commerce REST API (accounts, products, categories, search/filtering, ratings, comments, cart, orders, and simulated payment flow) migrated from Django/DRF to Node.js Express with in-memory data.",
+  "requestFramePermissions": []
+}
