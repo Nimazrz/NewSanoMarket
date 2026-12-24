@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
+import compression from 'compression';
 import session from 'express-session';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +22,7 @@ const PORT = Number(process.env.PORT ?? 3000);
 const HOST = '0.0.0.0';
 
 app.set('trust proxy', 1);
+app.use(compression({ threshold: 1024 }));
 
 app.use(
   cors({
@@ -70,11 +72,20 @@ app.use('/api/admin', (req, res, next) => {
   next();
 });
 
+const STATIC_CACHE_SET_HEADERS = (res: express.Response, filePath: string) => {
+  const ext = path.extname(filePath).toLowerCase();
+  if (ext === '.html' || ext === '.css' || ext === '.js' || ext === '.mjs') {
+    res.setHeader('Cache-Control', 'no-cache');
+  } else if (['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.woff', '.woff2', '.ttf', '.ico'].includes(ext)) {
+    res.setHeader('Cache-Control', 'public, max-age=604800');
+  }
+};
+
 // Static product images from existing /media directory
-app.use('/media', express.static(path.join(ROOT_DIR, 'media')));
+app.use('/media', express.static(path.join(ROOT_DIR, 'media'), { etag: true, maxAge: '7d' }));
 
 // Static JS frontend storefront assets
-app.use(express.static(path.join(ROOT_DIR, 'public')));
+app.use(express.static(path.join(ROOT_DIR, 'public'), { etag: true, setHeaders: STATIC_CACHE_SET_HEADERS }));
 
 // API Routes (preserving exact Django URL layout)
 app.use('/api/token', tokenRouter);

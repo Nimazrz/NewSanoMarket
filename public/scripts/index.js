@@ -32,8 +32,8 @@
         </div>
 
         <a href="product-details.html?id=${encodeURIComponent(product.id)}" class="sano-card-media">
-          <img class="sano-img-primary" src="${esc(img1)}" alt="${esc(product.name)}" />
-          <img class="sano-img-secondary opacity-0" src="${esc(img2)}" alt="${esc(product.name)}" />
+          <img class="sano-img-primary" loading="lazy" decoding="async" src="${esc(img1)}" alt="${esc(product.name)}" />
+          <img class="sano-img-secondary opacity-0" loading="lazy" decoding="async" src="${esc(img2)}" alt="${esc(product.name)}" />
         </a>
 
         <div class="space-y-2 mt-3">
@@ -89,11 +89,11 @@
         .map((cat) => {
           const imgName = imageMap[cat.key] || 'default.png';
           return `
-            <a href="shop.html?category=${encodeURIComponent(cat.key)}" class="group flex-shrink-0 flex flex-col items-center w-[100px] lg:w-[120px] cursor-pointer mr-6 p-2">
-              <img src="./images/category/${esc(imgName)}"
-                class="w-[100px] h-[100px] lg:w-[120px] lg:h-[120px] object-cover group-hover:opacity-90 duration-300 rounded-lg"
-                alt="${esc(cat.label)}" />
-              <p class="pt-2 text-sm lg:text-base line-clamp-1 text-center">${esc(cat.label)}</p>
+            <a href="shop.html?category=${encodeURIComponent(cat.key)}" class="cat-tile group">
+              <span class="cat-media">
+                <img loading="lazy" decoding="async" src="./images/category/${esc(imgName)}" alt="${esc(cat.label)}" />
+              </span>
+              <p class="cat-label">${esc(cat.label)}</p>
             </a>
           `;
         })

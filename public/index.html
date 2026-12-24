@@ -6,7 +6,7 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>قالب فروشگاهی سانو</title>
-    <link rel="stylesheet" href="./styles/app.css">
+    <link rel="stylesheet" href="./styles/app.css?v=5">
     <!-- link -->
     <link rel="stylesheet" href="./swiper/swiper.css">
     <!-- ==========================  DARK MODE SCRIPT ============================= -->
@@ -864,16 +864,16 @@
             <div dir="rtl" class="swiper header-slider h-52 md:h-96 cursor-pointer">
                 <div class="swiper-wrapper">
                     <a href="shop.html" class="swiper-slide">
-                        <img src="./images/slider/4.webp" class="rounded-xl" alt="">
+                        <img src="./images/slider/4.webp" class="rounded-xl" fetchpriority="high" decoding="sync" alt="">
                     </a >
                     <a href="shop.html" class="swiper-slide">
-                        <img src="./images/slider/1.jpg" class="rounded-xl" alt="">
+                        <img src="./images/slider/1.jpg" class="rounded-xl" loading="lazy" decoding="async" alt="">
                     </a >
                     <a href="shop.html" class="swiper-slide">
-                        <img src="./images/slider/2.jpg" class="rounded-xl" alt="">
+                        <img src="./images/slider/2.jpg" class="rounded-xl" loading="lazy" decoding="async" alt="">
                     </a >
                     <a href="shop.html" class="swiper-slide">
-                        <img src="./images/slider/3.gif" class="rounded-xl" alt="">
+                        <img src="./images/slider/3.gif" class="rounded-xl" loading="lazy" decoding="async" alt="">
                     </a >
                 </div>
                 <div class="swiper-pagination-wrapper">
@@ -930,7 +930,7 @@
       </div>
   </div>
   <!-- ITEMS -->
-<div id="popular-categories" class="flex overflow-x-auto whitespace-nowrap mt-6 px-1 scroll-smooth scrollbar-hide"></div>
+<div id="popular-categories" class="flex overflow-x-auto mt-6 px-1 scroll-smooth scrollbar-hide"></div>
 </section>
 
         <!-- AMAZING SLIDER -->
@@ -941,7 +941,7 @@
                     <div class="swiper-wrapper">
                         <!-- item -->
                         <div class="swiper-slide amazing-card">
-                            <img class="w-28 h-28" src="./images/slider/Amazings.svg" alt="">
+                            <img loading="lazy" decoding="async" class="w-28 h-28" src="./images/slider/Amazings.svg" alt="">
                             <!-- TIMER -->
                             <div class="flex items-center gap-x-2">
                                 <span class="timer-box" id="seconds">00</span>
@@ -976,7 +976,7 @@
                             </div>
                             <!-- product img -->
                             <a href="product-details.html">
-                                <img class="small-card_img" src="./images/products/3.png" alt="">
+                                <img loading="lazy" decoding="async" class="small-card_img" src="./images/products/3.png" alt="">
                             </a>
                             <!--  product footer -->
                             <div class="space-y-2">
@@ -1013,7 +1013,7 @@
                             </div>
                             <!-- product img -->
                             <a href="product-details.html">
-                                <img class="small-card_img" src="./images/products/5.webp" alt="">
+                                <img loading="lazy" decoding="async" class="small-card_img" src="./images/products/5.webp" alt="">
                             </a>
                             <!--  product footer -->
                             <div class="space-y-2">
@@ -1042,7 +1042,7 @@
                             </span>
                             <!-- product img -->
                             <a href="product-details.html">
-                                <img class="small-card_img" src="./images/products/1.png" alt="">
+                                <img loading="lazy" decoding="async" class="small-card_img" src="./images/products/1.png" alt="">
                             </a>
                             <!--  product footer -->
                             <div class="space-y-2">
@@ -1071,7 +1071,7 @@
                             </span>
                             <!-- product img -->
                             <a href="product-details.html">
-                                <img class="small-card_img" src="./images/products/7.webp" alt="">
+                                <img loading="lazy" decoding="async" class="small-card_img" src="./images/products/7.webp" alt="">
                             </a>
                             <!--  product footer -->
                             <div class="space-y-2">
@@ -1100,7 +1100,7 @@
                             </span>
                             <!-- product img -->
                             <a href="product-details.html">
-                                <img class="small-card_img" src="./images/products/3.png" alt="">
+                                <img loading="lazy" decoding="async" class="small-card_img" src="./images/products/3.png" alt="">
                             </a>
                             <!--  product footer -->
                             <div class="space-y-2">
@@ -1129,7 +1129,7 @@
                             </span>
                             <!-- product img -->
                             <a href="product-details.html">
-                                <img class="small-card_img" src="./images/products/3.png" alt="">
+                                <img loading="lazy" decoding="async" class="small-card_img" src="./images/products/3.png" alt="">
                             </a>
                             <!--  product footer -->
                             <div class="space-y-2">
@@ -1226,11 +1226,11 @@
         <section
             class="mx-4 lg:container mt-10 lg:mt-20 flex flex-col lg:flex-row items-center gap-5 child:rounded-xl child:overflow-hidden">
             <a href="shop.html" class="group">
-                <img src="./images/banner/1.webp" class="group-hover:scale-105 transition-transform duration-300"
+                <img loading="lazy" decoding="async" src="./images/banner/1.webp" class="group-hover:scale-105 transition-transform duration-300"
                     alt="">
             </a>
             <a href="shop.html" class="group">
-                <img src="./images/banner/2.webp" class="group-hover:scale-105 transition-transform duration-300"
+                <img loading="lazy" decoding="async" src="./images/banner/2.webp" class="group-hover:scale-105 transition-transform duration-300"
                     alt="">
             </a>
         </section>
@@ -1335,25 +1335,25 @@
                 <div class="swiper-wrapper py-5 w-full"> -->
                     <!-- PRODUCT ITEM -->
                     <!-- <div class="swiper-slide brand-card group">
-                        <img src="./images/brand/1.png" alt="">
+                        <img loading="lazy" decoding="async" src="./images/brand/1.png" alt="">
                     </div>
                     <div class="swiper-slide brand-card group">
-                        <img src="./images/brand/6.webp" alt="">
+                        <img loading="lazy" decoding="async" src="./images/brand/6.webp" alt="">
                     </div>
                     <div class="swiper-slide brand-card group">
-                        <img src="./images/brand/5.webp" alt="">
+                        <img loading="lazy" decoding="async" src="./images/brand/5.webp" alt="">
                     </div>
                     <div class="swiper-slide brand-card group">
-                        <img src="./images/brand/4.webp" alt="">
+                        <img loading="lazy" decoding="async" src="./images/brand/4.webp" alt="">
                     </div>
                     <div class="swiper-slide brand-card group">
-                        <img src="./images/brand/3.webp" alt="">
+                        <img loading="lazy" decoding="async" src="./images/brand/3.webp" alt="">
                     </div>
                     <div class="swiper-slide brand-card group">
-                        <img src="./images/brand/2.png" alt="">
+                        <img loading="lazy" decoding="async" src="./images/brand/2.png" alt="">
                     </div>
                     <div class="swiper-slide brand-card group">
-                        <img src="./images/brand/7.png" alt="">
+                        <img loading="lazy" decoding="async" src="./images/brand/7.png" alt="">
                     </div>
                 </div>
             </div>
@@ -1374,19 +1374,19 @@
                         <!-- PRODUCT ITEM -->
                         <!-- <div class="swiper-slide hottest-slide">
                             <a href="product-details.html" class="hottest-slide_link ">
-                                <img class="hottest-slide_img " src="./images/products/1.png" alt="">
+                                <img loading="lazy" decoding="async" class="hottest-slide_img " src="./images/products/1.png" alt="">
                                 <p class="hottest-slide_text ">
                                     مانیتور گیمینگ ایسوس مدل ROG Swift PG259QN
                                 </p>
                             </a>
                             <a href="product-details.html" class="hottest-slide_link ">
-                                <img class="hottest-slide_img " src="./images/products/3.png" alt="">
+                                <img loading="lazy" decoding="async" class="hottest-slide_img " src="./images/products/3.png" alt="">
                                 <p class="hottest-slide_text ">
                                     کنسول بازی پلی استیشن 5 نسخه دیسک دار
                                 </p>
                             </a>
                             <a href="product-details.html" class="hottest-slide_link ">
-                                <img class="hottest-slide_img " src="./images/products/7.webp" alt="">
+                                <img loading="lazy" decoding="async" class="hottest-slide_img " src="./images/products/7.webp" alt="">
                                 <p class="hottest-slide_text ">
                                     ساعت هوشمند سامسونگ مدل Galaxy Watch 6
                                 </p>
@@ -1394,19 +1394,19 @@
                         </div>
                         <div class="swiper-slide hottest-slide">
                             <a href="product-details.html" class="hottest-slide_link ">
-                                <img class="hottest-slide_img " src="./images/products/1.png" alt="">
+                                <img loading="lazy" decoding="async" class="hottest-slide_img " src="./images/products/1.png" alt="">
                                 <p class="hottest-slide_text ">
                                     لپ تاپ 14 اینچی لنوو مدل ThinkPad X1 Carbon
                                 </p>
                             </a>
                             <a href="product-details.html" class="hottest-slide_link ">
-                                <img class="hottest-slide_img " src="./images/products/3.png" alt="">
+                                <img loading="lazy" decoding="async" class="hottest-slide_img " src="./images/products/3.png" alt="">
                                 <p class="hottest-slide_text ">
                                     گوشی موبایل سامسونگ مدل Galaxy S23 Ultra
                                 </p>
                             </a>
                             <a href="product-details.html" class="hottest-slide_link ">
-                                <img class="hottest-slide_img " src="./images/products/7.webp" alt="">
+                                <img loading="lazy" decoding="async" class="hottest-slide_img " src="./images/products/7.webp" alt="">
                                 <p class="hottest-slide_text ">
                                     هدفون بی‌سیم اپل مدل AirPods Pro 2
                                 </p>
@@ -1414,19 +1414,19 @@
                         </div>
                         <div class="swiper-slide hottest-slide">
                             <a href="product-details.html" class="hottest-slide_link ">
-                                <img class="hottest-slide_img " src="./images/products/1.png" alt="">
+                                <img loading="lazy" decoding="async" class="hottest-slide_img " src="./images/products/1.png" alt="">
                                 <p class="hottest-slide_text ">
                                     مانیتور گیمینگ ایسوس مدل ROG Swift PG259QN
                                 </p>
                             </a>
                             <a href="product-details.html" class="hottest-slide_link ">
-                                <img class="hottest-slide_img " src="./images/products/3.png" alt="">
+                                <img loading="lazy" decoding="async" class="hottest-slide_img " src="./images/products/3.png" alt="">
                                 <p class="hottest-slide_text ">
                                     کنسول بازی پلی استیشن 5 نسخه دیسک دار
                                 </p>
                             </a>
                             <a href="product-details.html" class="hottest-slide_link ">
-                                <img class="hottest-slide_img " src="./images/products/7.webp" alt="">
+                                <img loading="lazy" decoding="async" class="hottest-slide_img " src="./images/products/7.webp" alt="">
                                 <p class="hottest-slide_text ">
                                     ساعت هوشمند سامسونگ مدل Galaxy Watch 6
                                 </p>
@@ -1434,19 +1434,19 @@
                         </div>
                         <div class="swiper-slide hottest-slide">
                             <a href="product-details.html" class="hottest-slide_link ">
-                                <img class="hottest-slide_img " src="./images/products/1.png" alt="">
+                                <img loading="lazy" decoding="async" class="hottest-slide_img " src="./images/products/1.png" alt="">
                                 <p class="hottest-slide_text ">
                                     لپ تاپ 14 اینچی لنوو مدل ThinkPad X1 Carbon
                                 </p>
                             </a>
                             <a href="product-details.html" class="hottest-slide_link ">
-                                <img class="hottest-slide_img " src="./images/products/3.png" alt="">
+                                <img loading="lazy" decoding="async" class="hottest-slide_img " src="./images/products/3.png" alt="">
                                 <p class="hottest-slide_text ">
                                     گوشی موبایل سامسونگ مدل Galaxy S23 Ultra
                                 </p>
                             </a>
                             <a href="product-details.html" class="hottest-slide_link ">
-                                <img class="hottest-slide_img " src="./images/products/7.webp" alt="">
+                                <img loading="lazy" decoding="async" class="hottest-slide_img " src="./images/products/7.webp" alt="">
                                 <p class="hottest-slide_text ">
                                     هدفون بی‌سیم اپل مدل AirPods Pro 2
                                 </p>
@@ -1454,19 +1454,19 @@
                         </div>
                         <div class="swiper-slide hottest-slide">
                             <a href="product-details.html" class="hottest-slide_link ">
-                                <img class="hottest-slide_img " src="./images/products/1.png" alt="">
+                                <img loading="lazy" decoding="async" class="hottest-slide_img " src="./images/products/1.png" alt="">
                                 <p class="hottest-slide_text ">
                                     مانیتور گیمینگ ایسوس مدل ROG Swift PG259QN
                                 </p>
                             </a>
                             <a href="product-details.html" class="hottest-slide_link ">
-                                <img class="hottest-slide_img " src="./images/products/3.png" alt="">
+                                <img loading="lazy" decoding="async" class="hottest-slide_img " src="./images/products/3.png" alt="">
                                 <p class="hottest-slide_text ">
                                     کنسول بازی پلی استیشن 5 نسخه دیسک دار
                                 </p>
                             </a>
                             <a href="product-details.html" class="hottest-slide_link ">
-                                <img class="hottest-slide_img " src="./images/products/7.webp" alt="">
+                                <img loading="lazy" decoding="async" class="hottest-slide_img " src="./images/products/7.webp" alt="">
                                 <p class="hottest-slide_text ">
                                     ساعت هوشمند سامسونگ مدل Galaxy Watch 6
                                 </p>
@@ -1537,7 +1537,7 @@
                     <!-- ITEM -->
                     <div class="swiper-slide group article-box">
                         <div class="relative overflow-hidden rounded-lg">
-                            <img src="./images/articles/1.webp" class="article-box_img" alt="" />
+                            <img loading="lazy" decoding="async" src="./images/articles/1.webp" class="article-box_img" alt="" />
                             <div
                                 class="absolute opacity-0 left-0 top-0 bottom-0 right-0 bg-black/60 flex items-center justify-center group-hover:opacity-100 duration-300 transition-all rounded-bl-3xl rounded-tr-3xl">
                                 <a href="./article-details.html"
@@ -1571,7 +1571,7 @@
                     <!-- ITEM -->
                     <div class="swiper-slide group article-box">
                         <div class="relative overflow-hidden rounded-lg">
-                            <img src="./images/articles/2.webp" class="article-box_img" alt="" />
+                            <img loading="lazy" decoding="async" src="./images/articles/2.webp" class="article-box_img" alt="" />
                             <div
                                 class="absolute opacity-0 left-0 top-0 bottom-0 right-0 bg-black/60 flex items-center justify-center group-hover:opacity-100 duration-300 transition-all rounded-bl-3xl rounded-tr-3xl">
                                 <a href="./article-details.html"
@@ -1605,7 +1605,7 @@
                     <!-- ITEM -->
                     <div class="swiper-slide group article-box">
                         <div class="relative overflow-hidden rounded-lg">
-                            <img src="./images/articles/3.webp" class="article-box_img" alt="" />
+                            <img loading="lazy" decoding="async" src="./images/articles/3.webp" class="article-box_img" alt="" />
                             <div
                                 class="absolute opacity-0 left-0 top-0 bottom-0 right-0 bg-black/60 flex items-center justify-center group-hover:opacity-100 duration-300 transition-all rounded-bl-3xl rounded-tr-3xl">
                                 <a href="./article-details.html"
@@ -1639,7 +1639,7 @@
                     <!-- ITEM -->
                     <div class="swiper-slide group article-box">
                         <div class="relative overflow-hidden rounded-lg">
-                            <img src="./images/articles/4.webp" class="article-box_img" alt="" />
+                            <img loading="lazy" decoding="async" src="./images/articles/4.webp" class="article-box_img" alt="" />
                             <div
                                 class="absolute opacity-0 left-0 top-0 bottom-0 right-0 bg-black/60 flex items-center justify-center group-hover:opacity-100 duration-300 transition-all rounded-bl-3xl rounded-tr-3xl">
                                 <a href="./article-details.html"
@@ -1673,7 +1673,7 @@
                     <!-- ITEM -->
                     <div class="swiper-slide group article-box">
                         <div class="relative overflow-hidden rounded-lg">
-                            <img src="./images/articles/1.webp" class="article-box_img" alt="" />
+                            <img loading="lazy" decoding="async" src="./images/articles/1.webp" class="article-box_img" alt="" />
                             <div
                                 class="absolute opacity-0 left-0 top-0 bottom-0 right-0 bg-black/60 flex items-center justify-center group-hover:opacity-100 duration-300 transition-all rounded-bl-3xl rounded-tr-3xl">
                                 <a href="./article-details.html"
@@ -1713,23 +1713,23 @@
             class="container w-full mt-10 lg:mt-20 flex flex-wrap items-center justify-between gap-6 child:text-sm child:gap-y-1 child:cursor-pointer">
             <!-- item -->
             <span class="flex-col items-center justify-center hidden md:flex">
-                <img class="w-14 h-14" src="./images/svg/1.svg " alt="">
+                <img loading="lazy" decoding="async" class="w-14 h-14" src="./images/svg/1.svg " alt="">
                 <p class="text-gray-500 dark:text-gray-300">امکان تحویل اکسپرس</p>
             </span>
             <span class="flex flex-col items-center justify-center">
-                <img class="w-14 h-14" src="./images/svg/2.svg" alt="">
+                <img loading="lazy" decoding="async" class="w-14 h-14" src="./images/svg/2.svg" alt="">
                 <p class="text-gray-500 dark:text-gray-300">ضمانت اصل بودن کالا</p>
             </span>
             <span class="flex flex-col items-center justify-center">
-                <img class="w-14 h-14" src="./images/svg/3.svg" alt="">
+                <img loading="lazy" decoding="async" class="w-14 h-14" src="./images/svg/3.svg" alt="">
                 <p class="text-gray-500 dark:text-gray-300">ضمانت بازگشت کالا</p>
             </span>
             <span class="flex flex-col items-center justify-center">
-                <img class="w-14 h-14" src="./images/svg/4.svg" alt="">
+                <img loading="lazy" decoding="async" class="w-14 h-14" src="./images/svg/4.svg" alt="">
                 <p class="text-gray-500 dark:text-gray-300">پشتیبانی 24 ساعته</p>
             </span>
             <span class="flex flex-col items-center justify-center">
-                <img class="w-14 h-14" src="./images/svg/5.svg" alt="">
+                <img loading="lazy" decoding="async" class="w-14 h-14" src="./images/svg/5.svg" alt="">
                 <p class="text-gray-500 dark:text-gray-300">امکان پرداخت در محل</p>
             </span>
         </div>
@@ -1825,10 +1825,10 @@
 
                     <div class="flex justify-center md:justify-end items-center gap-x-3  child:bg-gray-950 child:dark:bg-gray-900">
                         <span class="w-16 h-16 lg:w-20 lg:h-20 flex-center rounded-xl ">
-                            <img class="w-16 h-16" src="./images/footer/1.png" alt="">
+                            <img loading="lazy" decoding="async" class="w-16 h-16" src="./images/footer/1.png" alt="">
                         </span>
                         <span class="w-16 h-16 lg:w-20 lg:h-20 flex-center rounded-xl ">
-                            <img class="w-16 h-16" src="./images/footer/2.png" alt="">
+                            <img loading="lazy" decoding="async" class="w-16 h-16" src="./images/footer/2.png" alt="">
                         </span>
                     </div>
                     <!-- GO TOP -->
@@ -1864,7 +1864,7 @@
     <div class="search-overlay"></div>
 
     <!-- Swiper (قبل از بقیه چون اسلایدرها بهش نیاز دارن) -->
-    <script src="./scripts/runtime.js"></script>
+    <script src="./scripts/runtime.js?v=4"></script>
     <script src="./swiper/swiper.js"></script>
 
     <!-- فایل‌های عمومی که همیشه باید اول لود بشن -->
@@ -1879,9 +1879,9 @@
 
     <!-- فایل‌هایی که مخصوص بعضی صفحات هستن -->
     <script type="module" src="./scripts/slider.js"></script>
-    <script src="./scripts/ShopPage.js"></script>
+    <script src="./scripts/ShopPage.js?v=4"></script>
     <script src="./scripts/timer.js"></script>
-    <script src="./scripts/index.js"></script>
+    <script src="./scripts/index.js?v=4"></script>
     <script src="./scripts/logout.js"></script>
 
 </body>

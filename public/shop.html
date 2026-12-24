@@ -6,7 +6,7 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>فروشگاه</title>
-    <link rel="stylesheet" href="./styles/app.css">
+    <link rel="stylesheet" href="./styles/app.css?v=5">
     <!-- link -->
     <link rel="stylesheet" href="./swiper/swiper.css">
     <!-- ==========================  DARK MODE SCRIPT ============================= -->
@@ -590,8 +590,9 @@
 
         <div class="flex flex-col lg:flex-row gap-4 mt-5">
             <!-- SIDE FILTER BOX -->
-            <div
-                class="lg:sticky top-1 h-fit lg:w-1/4 hidden lg:flex flex-col gap-y-4 items-center shadow rounded-lg py-4 dark:bg-gray-800 bg-white">
+            <aside id="sano-shop-filters-slot" class="hidden lg:block lg:w-1/4 shrink-0">
+            <div id="sano-shop-filters"
+                class="h-fit w-full flex flex-col gap-y-4 items-center shadow rounded-lg py-4 dark:bg-gray-800 bg-white">
                 <!-- TITLE -->
                 <div class="flex items-center justify-between w-full px-2 xl:px-4">
                     <span class="flex items-center gap-x-1">
@@ -797,6 +798,7 @@
                     </div>
                 </div>
             </div>
+            </aside>
             <!-- TOP FILTER BOX & PRODUCT & PAGINATION -->
             <div class="lg:w-3/4">
                 <!-- MOBILE FILTERS -->
@@ -1194,9 +1196,9 @@
     <div class="overlay"></div>
     <div class="search-overlay"></div>
 
-    <script src="./scripts/runtime.js"></script>
+    <script src="./scripts/runtime.js?v=4"></script>
     <script src="./scripts/app.js"></script>
-    <script src="./scripts/ShopPage.js"></script>
+    <script src="./scripts/ShopPage.js?v=4"></script>
     <script src="./scripts/cart.js"></script>
     </body>
 

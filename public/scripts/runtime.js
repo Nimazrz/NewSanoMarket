@@ -208,7 +208,7 @@
                     .map(
                       (p) =>
                         `<a href="product-details.html?id=${encodeURIComponent(p.id)}" class="mm-item">` +
-                        `<img src="${esc(safeImg(p.images?.[0]?.image_url))}" alt="${esc(p.name)}" class="mm-thumb" />` +
+                        `<img loading="lazy" decoding="async" src="${esc(safeImg(p.images?.[0]?.image_url))}" alt="${esc(p.name)}" class="mm-thumb" />` +
                         `<div class="mm-meta">` +
                         `<p class="mm-title">${esc(p.name)}</p>` +
                         `<p class="mm-price">${formatToman(p.offer_price ?? p.price)}</p>` +
@@ -248,7 +248,311 @@
     }
     populateMegaMenu();
 
-    // Subtle Liquid Glass cursor sheen on desktop hover (respects reduced motion)
+    // Hint async decoding on images and lazy-load non-hero/offscreen images
+    document.querySelectorAll('img').forEach((img) => {
+      if (img.closest('.header-slider .swiper-slide:first-child') || img.closest('header')) return;
+      if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+      if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+    });
+
+    // Mark active tab inside mobile floating bottom dock for the Liquid Glass lens pill
+    const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    document.querySelectorAll('.bottom-navbar a[href]').forEach((link) => {
+      const href = (link.getAttribute('href') || '').split('?')[0].split('/').pop().toLowerCase();
+      if (href && href === currentFile) {
+        link.classList.add('lg-dock-active');
+        const li = link.closest('li');
+        if (li) li.classList.add('lg-dock-active');
+      }
+    });
+
+    // Apple Dynamic Island morphing header on scroll (desktop) + clean scroll state
+    let isMorphCollapsed = false;
+
+    function getHeaderEls() {
+      const hdr = document.querySelector('header.header');
+      if (!hdr) return null;
+      const container = hdr.querySelector(':scope > .container');
+      if (!container) return null;
+      const topRow = container.querySelector(':scope > div:first-child');
+      const navPill = container.querySelector(':scope > div:last-child');
+      if (!topRow || !navPill) return null;
+      const navList = navPill.querySelector(':scope > ul');
+      const searchBox = topRow.querySelector('.search-btn-open');
+      const searchWrap = searchBox ? searchBox.parentElement : null;
+      const logo = topRow.querySelector(':scope > a');
+      const actionsWrap = topRow.querySelector(':scope > div:last-child');
+      return { hdr, container, topRow, navPill, navList, searchWrap, searchBox, logo, actionsWrap };
+    }
+
+    function computeMorphOffsets() {
+      const els = getHeaderEls();
+      const root = document.documentElement;
+      if (!els || window.innerWidth < 1024) {
+        root.style.removeProperty('--lg-nav-compact-w');
+        root.style.removeProperty('--lg-nav-dx');
+        root.style.removeProperty('--lg-nav-dy');
+        root.style.removeProperty('--lg-search-dx');
+        root.style.removeProperty('--lg-actions-dx');
+        root.style.removeProperty('--lg-filter-left');
+        root.style.removeProperty('--lg-filter-top');
+        root.style.removeProperty('--lg-filter-popover-right');
+        root.style.removeProperty('--lg-filter-popover-top');
+        return;
+      }
+      const { topRow, navPill, navList, searchWrap, searchBox, actionsWrap } = els;
+      if (!topRow || !navList || !searchWrap || !searchBox || !actionsWrap) return;
+
+      const wasCollapsed = root.classList.contains('lg-scrolled');
+      const wasExpanded = root.classList.contains('lg-search-expanded');
+      const actionsBtns = Array.from(actionsWrap.querySelectorAll(':scope > button'));
+      const animEls = [navPill, navList, searchWrap, searchBox, ...actionsBtns];
+
+      // Zero transforms & transitions directly so NO stale animation/resize value can contaminate measurements
+      root.classList.add('lg-measuring');
+      const prevTransitions = animEls.map((el) => el.style.transition);
+      animEls.forEach((el) => {
+        el.style.transition = 'none';
+      });
+      root.style.setProperty('--lg-nav-dx', '0px');
+      root.style.setProperty('--lg-nav-dy', '0px');
+      root.style.setProperty('--lg-search-dx', '0px');
+      root.style.setProperty('--lg-actions-dx', '0px');
+
+      // 1) Measure resting un-scrolled geometry (pure layout positions relative to sticky topbar)
+      root.classList.remove('lg-scrolled', 'lg-search-expanded');
+      void root.offsetWidth;
+
+      const topRowOffsetTop = topRow.offsetTop;
+      const searchBoxRestHeight = searchBox.offsetHeight || 46;
+      const searchWrapLeft = searchWrap.getBoundingClientRect().left;
+      const navRestTop = navPill.offsetTop;
+
+      // 2) Apply compact scrolled layout to measure TRUE compact pill & action button sizes
+      root.classList.add('lg-scrolled');
+      void root.offsetWidth;
+
+      const compactUlW = Math.ceil(navList.getBoundingClientRect().width);
+      const visibleBtns = actionsBtns.filter((b) => getComputedStyle(b).display !== 'none');
+      // actionsWrap itself is NEVER transformed, so its left edge and button offsetWidths are 100% immune to stale transforms
+      const unshiftedActionsLeft = Math.round(actionsWrap.getBoundingClientRect().left);
+      const wrapGap = parseFloat(getComputedStyle(actionsWrap).columnGap) || 12;
+      const trueActionsW = Math.ceil(
+        visibleBtns.reduce((sum, b) => sum + b.offsetWidth, 0) +
+          Math.max(0, visibleBtns.length - 1) * wrapGap
+      );
+
+      const vw = window.innerWidth;
+      const pillSidePad = vw < 1200 ? 22 : 28;
+      const compactNavW = Math.max(compactUlW + pillSidePad, 340);
+      const compactNavH = 48; // exact CSS scrolled height of navPill
+
+      // Vertical glide so compact 48px navPill shares the EXACT pixel centerline of the 46px search & 44px actions
+      const sideAnchorCenterOffset = topRowOffsetTop + topRow.offsetHeight / 2;
+      const searchCenterOffset = topRowOffsetTop + searchBox.offsetTop + searchBoxRestHeight / 2;
+      const targetCenterY = Math.round((sideAnchorCenterOffset + searchCenterOffset) / 2);
+      const navDy = Math.round(targetCenterY - (navRestTop + compactNavH / 2));
+
+      const gap = vw < 1200 ? 10 : 12;
+      const searchCircleW = 46;
+      const safeMargin = 16;
+      const filterChip = document.getElementById('sano-filter-chip');
+      const filterChipW = filterChip ? Math.max(filterChip.offsetWidth || 104, 96) : 0;
+
+      // Ideal horizontal center sits right where the logo sat
+      const centerX = vw / 2;
+      let pillLeft = centerX - compactNavW / 2;
+      let pillRight = centerX + compactNavW / 2;
+      let actionsLeft = pillLeft - gap - trueActionsW;
+      let searchLeft = pillRight + gap;
+      let searchRight = searchLeft + searchCircleW;
+      const rightClusterEnd = filterChip ? searchRight + gap + filterChipW : searchRight;
+
+      // Viewport safety clamp so buttons (and shop filter pill) never clip off-screen on narrow 1024px laptops
+      let navDx = 0;
+      if (actionsLeft < safeMargin) {
+        navDx = Math.round(safeMargin - actionsLeft);
+      } else if (rightClusterEnd > vw - safeMargin) {
+        navDx = Math.round(vw - safeMargin - rightClusterEnd);
+      }
+      pillLeft += navDx;
+      pillRight += navDx;
+      actionsLeft += navDx;
+      searchLeft += navDx;
+      searchRight += navDx;
+
+      const searchDx = Math.round(searchLeft - searchWrapLeft);
+      const actionsDx = Math.round(actionsLeft - unshiftedActionsLeft);
+
+      const filterLeft = Math.round(searchRight + gap);
+      const filterTop = Math.round(targetCenterY - 22);
+      const filterPopoverRight = Math.max(safeMargin, Math.round(vw - (filterLeft + filterChipW)));
+      const filterPopoverTop = Math.round(targetCenterY + 34);
+
+      // Restore scroll/expanded state, apply final vars, flush layout, then restore transitions
+      if (!wasCollapsed) {
+        root.classList.remove('lg-scrolled', 'lg-search-expanded');
+      } else if (wasExpanded) {
+        root.classList.add('lg-search-expanded');
+      }
+
+      root.style.setProperty('--lg-nav-compact-w', `${compactNavW}px`);
+      root.style.setProperty('--lg-nav-dx', `${navDx}px`);
+      root.style.setProperty('--lg-nav-dy', `${navDy}px`);
+      root.style.setProperty('--lg-search-dx', `${searchDx}px`);
+      root.style.setProperty('--lg-actions-dx', `${actionsDx}px`);
+      if (filterChip) {
+        root.style.setProperty('--lg-filter-left', `${filterLeft}px`);
+        root.style.setProperty('--lg-filter-top', `${filterTop}px`);
+        root.style.setProperty('--lg-filter-popover-right', `${filterPopoverRight}px`);
+        root.style.setProperty('--lg-filter-popover-top', `${filterPopoverTop}px`);
+      }
+      offsetsReady = true;
+
+      void root.offsetWidth;
+      animEls.forEach((el, i) => {
+        el.style.transition = prevTransitions[i];
+      });
+      root.classList.remove('lg-measuring');
+    }
+
+    const shopFiltersEl = document.getElementById('sano-shop-filters');
+    let filterChipEl = document.getElementById('sano-filter-chip');
+    if (shopFiltersEl && !filterChipEl) {
+      filterChipEl = document.createElement('button');
+      filterChipEl.id = 'sano-filter-chip';
+      filterChipEl.type = 'button';
+      filterChipEl.setAttribute('aria-expanded', 'false');
+      filterChipEl.setAttribute('aria-controls', 'sano-shop-filters');
+      filterChipEl.innerHTML =
+        '<svg class="sano-fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>' +
+        '<circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>' +
+        '</svg>' +
+        '<span>فیلترها</span>' +
+        '<svg class="sano-fc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="m6 9 6 6 6-6"/></svg>';
+      document.body.appendChild(filterChipEl);
+      filterChipEl.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const root = document.documentElement;
+        if (!root.classList.contains('lg-scrolled')) return;
+        collapseExpandedSearch();
+        const open = root.classList.toggle('lg-filter-open');
+        filterChipEl.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    function closeFilterPopover() {
+      document.documentElement.classList.remove('lg-filter-open');
+      if (filterChipEl) filterChipEl.setAttribute('aria-expanded', 'false');
+    }
+
+    const headerEl = document.querySelector('header.header');
+    let offsetsReady = false;
+
+    function syncHeaderScroll() {
+      const y = window.scrollY;
+      // Trigger immediately on the very first scroll movement with tight hysteresis
+      const shouldCollapse = isMorphCollapsed ? y > 2 : y > 8;
+      if (shouldCollapse === isMorphCollapsed) return;
+      isMorphCollapsed = shouldCollapse;
+      if (shouldCollapse && !offsetsReady) {
+        computeMorphOffsets();
+      } else if (!shouldCollapse) {
+        document.documentElement.classList.remove('lg-search-expanded');
+        closeFilterPopover();
+      }
+      document.documentElement.classList.toggle('lg-scrolled', isMorphCollapsed);
+      if (headerEl) headerEl.classList.toggle('is-scrolled', isMorphCollapsed);
+    }
+
+    function collapseExpandedSearch() {
+      document.documentElement.classList.remove('lg-search-expanded');
+      document.querySelector('.search-modal')?.classList.remove('active');
+      document.querySelector('.search-overlay')?.classList.remove('active');
+      document.querySelector('.search-btn-open')?.classList.remove('active');
+    }
+
+    // Precompute offsets ahead of time so scroll NEVER forces a layout reflow
+    computeMorphOffsets();
+    setTimeout(computeMorphOffsets, 150);
+    setTimeout(computeMorphOffsets, 500);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(computeMorphOffsets).catch(() => {});
+    }
+    syncHeaderAuth().finally(() => {
+      requestAnimationFrame(computeMorphOffsets);
+    });
+    syncHeaderScroll();
+
+    let resizeTimer = 0;
+    window.addEventListener(
+      'resize',
+      () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          computeMorphOffsets();
+          syncHeaderScroll();
+        }, 80);
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+
+    // Capture-phase click handler intercepts legacy app.js full-screen blur overlay while scrolled
+    document.addEventListener(
+      'click',
+      (e) => {
+        const searchTrigger = e.target?.closest?.('.search-btn-open');
+        const root = document.documentElement;
+        if (searchTrigger && root.classList.contains('lg-scrolled') && window.innerWidth >= 1024) {
+          if (!root.classList.contains('lg-search-expanded')) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            root.classList.add('lg-search-expanded');
+            closeFilterPopover();
+            document.querySelector('.search-overlay')?.classList.remove('active');
+            const inp = searchTrigger.querySelector('#main-search-input');
+            if (inp) setTimeout(() => inp.focus(), 140);
+          } else {
+            // Keep click inside expanded input from triggering full-screen blur overlay
+            e.stopPropagation();
+            document.querySelector('.search-overlay')?.classList.remove('active');
+          }
+          return;
+        }
+        if (
+          root.classList.contains('lg-search-expanded') &&
+          !e.target?.closest?.('.search-btn-open') &&
+          !e.target?.closest?.('.search-modal')
+        ) {
+          collapseExpandedSearch();
+        }
+        if (
+          root.classList.contains('lg-filter-open') &&
+          !e.target?.closest?.('#sano-shop-filters') &&
+          !e.target?.closest?.('#sano-filter-chip')
+        ) {
+          closeFilterPopover();
+        }
+      },
+      true
+    );
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (document.documentElement.classList.contains('lg-search-expanded')) {
+          collapseExpandedSearch();
+        }
+        if (document.documentElement.classList.contains('lg-filter-open')) {
+          closeFilterPopover();
+        }
+      }
+    });
+
+    // Subtle Apple Liquid Glass cursor specular sheen on desktop hover (respects reduced motion)
     const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (canHover && !reducedMotion) {
@@ -256,15 +560,15 @@
       document.addEventListener(
         'pointermove',
         (e) => {
-          const card = e.target?.closest?.('.product-card');
-          if (!card) return;
+          const surface = e.target?.closest?.('.product-card, .cat-tile, .small-card, .article-card');
+          if (!surface) return;
           if (sheenRaf) cancelAnimationFrame(sheenRaf);
           sheenRaf = requestAnimationFrame(() => {
-            const rect = card.getBoundingClientRect();
+            const rect = surface.getBoundingClientRect();
             const x = ((e.clientX - rect.left) / rect.width) * 100;
             const y = ((e.clientY - rect.top) / rect.height) * 100;
-            card.style.setProperty('--mx', `${x.toFixed(1)}%`);
-            card.style.setProperty('--my', `${y.toFixed(1)}%`);
+            surface.style.setProperty('--mx', `${x.toFixed(1)}%`);
+            surface.style.setProperty('--my', `${y.toFixed(1)}%`);
           });
         },
         { passive: true }

@@ -77,8 +77,8 @@
               </div>
 
               <a href="product-details.html?id=${encodeURIComponent(product.id)}" class="sano-card-media">
-                <img class="sano-img-primary" src="${esc(img1)}" alt="${esc(product.name)}">
-                <img class="sano-img-secondary opacity-0" src="${esc(img2)}" alt="${esc(product.name)}">
+                <img class="sano-img-primary" loading="lazy" decoding="async" src="${esc(img1)}" alt="${esc(product.name)}">
+                <img class="sano-img-secondary opacity-0" loading="lazy" decoding="async" src="${esc(img2)}" alt="${esc(product.name)}">
               </a>
 
               <div class="space-y-2 mt-3">
