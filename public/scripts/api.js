@@ -9,7 +9,7 @@ export async function getProducts() {
 }
 
 export async function getProductById(id) {
-  const res = await fetch(`${BASE_URL}/market/products/${id}`);
+  const res = await fetch(`${BASE_URL}/market/products/${id}/`);
   if (!res.ok) throw new Error(`Failed to fetch product ${res.status}`);
   return await res.json(); // 👈 یک محصول کامل برمی‌گردونه
 }

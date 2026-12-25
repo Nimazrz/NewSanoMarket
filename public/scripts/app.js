@@ -55,63 +55,62 @@ themeToggleButtons.forEach(button => {
 
 // Event Listener for Search Button
 searchButton?.addEventListener('click', () => {
-  searchModal.classList.add('active');
+  searchModal?.classList.add('active');
   searchButton.classList.add('active');
-  searchOverlay.classList.add('active');
+  searchOverlay?.classList.add('active');
 });
 
 // Event Listener for Overlay Click 
 overlay?.addEventListener('click', () => {
   overlay.classList.remove('active');
-  searchModal.classList.remove('active');
-  searchButton.classList.remove('active');
-  cart.classList.remove('active');
-if (citylistMenu) {
-  citylistMenu.classList.remove('active');
-}  mobileMenu.classList.remove('active')
+  searchModal?.classList.remove('active');
+  searchButton?.classList.remove('active');
+  cart?.classList.remove('active');
+  citylistMenu?.classList.remove('active');
+  mobileMenu?.classList.remove('active');
+  mobileCart?.classList.remove('active');
 });
 
 // Event Listener for Search Overlay Click
 searchOverlay?.addEventListener('click', () => {
   searchOverlay.classList.remove('active');
-  searchModal.classList.remove('active');
-  if (sortModal) {
-    sortModal.classList.remove("active");
-  }
-  filterModal.classList.remove('active')
+  searchModal?.classList.remove('active');
+  searchButton?.classList.remove('active');
+  sortModal?.classList.remove('active');
+  filterModal?.classList.remove('active');
 });
 
 // Event Listener for Opening Cart
 openCartButton?.addEventListener('click', () => {
-  cart.classList.add('active');
-  overlay.classList.add('active');
+  cart?.classList.add('active');
+  overlay?.classList.add('active');
 });
 
 // Event Listener for Closing Cart
 closeCartButton?.addEventListener('click', () => {
-  cart.classList.remove('active');
-  overlay.classList.remove('active');
+  cart?.classList.remove('active');
+  overlay?.classList.remove('active');
 });
 
 // Event Listener for City List Menu
 citylistOpen?.addEventListener('click', () => {
-  citylistMenu.classList.add('active');
-  overlay.classList.add('active');
+  citylistMenu?.classList.add('active');
+  overlay?.classList.add('active');
 });
 
 openCartMobileButton?.addEventListener('click', () => {
-  overlay.classList.add('active')
-  mobileCart.classList.add('active')
+  overlay?.classList.add('active');
+  mobileCart?.classList.add('active');
 });
 
 openMenuButton?.addEventListener('click', () => {
-  mobileMenu.classList.add('active')
-  overlay.classList.add('active')
-})
+  mobileMenu?.classList.add('active');
+  overlay?.classList.add('active');
+});
 closeMenuButton?.addEventListener('click', () => {
-  mobileMenu.classList.remove('active')
-  overlay.classList.remove('active')
-})
+  mobileMenu?.classList.remove('active');
+  overlay?.classList.remove('active');
+});
 
 
 // Custom Input Fields with Increment/Decrement Buttons
@@ -250,6 +249,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const inputField = document.querySelector("input[type='text']");
   const errorMessage = document.querySelector("p.text-error");
   const submitButton = document.querySelector(".submit-btn");
+  if (!inputField || !errorMessage || !submitButton) return;
 
   function validateInput(value) {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -263,7 +263,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return "";
   }
 
-  inputField?.addEventListener("input", function () {
+  inputField.addEventListener("input", function () {
     const error = validateInput(inputField.value.trim());
 
     if (error) {
