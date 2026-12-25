@@ -42,7 +42,7 @@ CACHE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".woff", ".woff2
 def _safe_file_response(base_dir: Path, rel_path: str) -> FileResponse:
     target = (base_dir / rel_path).resolve()
     base_resolved = base_dir.resolve()
-    if not str(target).startswith(str(base_resolved)) or not target.is_file():
+    if not target.is_relative_to(base_resolved) or not target.is_file():
         raise Http404("File not found.")
     content_type, _ = mimetypes.guess_type(str(target))
     response = FileResponse(open(target, "rb"), content_type=content_type or "application/octet-stream")
@@ -60,7 +60,7 @@ def api_directory(_request):
         {
             "name": "SanoMarket API",
             "runtime": "Python / Django REST Framework (DRF)",
-            "storage": "SQLite (PostgreSQL-ready via env vars)",
+            "storage": "PostgreSQL" if "postgresql" in settings.DATABASES["default"]["ENGINE"] else "SQLite",
             "counts": {
                 "users": CustomUser.objects.count(),
                 "products": Product.objects.count(),
@@ -90,6 +90,8 @@ def serve_frontend(_request, path: str = ""):
         rel = f"{path}index.html" if path else "index.html"
         return _safe_file_response(settings.FRONTEND_DIR, rel)
     target = (settings.FRONTEND_DIR / path).resolve()
+    if not target.is_relative_to(settings.FRONTEND_DIR.resolve()):
+        raise Http404("Not found.")
     if target.is_dir():
         return _safe_file_response(settings.FRONTEND_DIR, f"{path}/index.html")
     if target.is_file():

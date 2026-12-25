@@ -69,16 +69,26 @@ TEMPLATES = [
 WSGI_APPLICATION = "sanomarket.wsgi.application"
 ASGI_APPLICATION = "sanomarket.asgi.application"
 
-# Database: SQLite by default for instant local dev; supports PostgreSQL via env vars
-if os.environ.get("DB_ENGINE") == "postgresql" or os.environ.get("POSTGRES_DB"):
+CSRF_TRUSTED_ORIGINS = [
+    o.strip()
+    for o in os.environ.get(
+        "CSRF_TRUSTED_ORIGINS",
+        "http://localhost:8000,http://127.0.0.1:8000,http://localhost:3000,http://127.0.0.1:3000",
+    ).split(",")
+    if o.strip()
+]
+
+# Database: PostgreSQL when POSTGRES_DB or DB_NAME is provided; SQLite fallback for local CLI
+_pg_name = os.environ.get("POSTGRES_DB") or os.environ.get("DB_NAME")
+if os.environ.get("DB_ENGINE") == "postgresql" or _pg_name:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
-            "NAME": os.environ.get("POSTGRES_DB", "sanomarket"),
-            "USER": os.environ.get("POSTGRES_USER", "postgres"),
-            "PASSWORD": os.environ.get("POSTGRES_PASSWORD", ""),
-            "HOST": os.environ.get("POSTGRES_HOST", "localhost"),
-            "PORT": os.environ.get("POSTGRES_PORT", "5432"),
+            "NAME": _pg_name or "sanomarket",
+            "USER": os.environ.get("POSTGRES_USER") or os.environ.get("DB_USER") or "sanomarket",
+            "PASSWORD": os.environ.get("POSTGRES_PASSWORD") or os.environ.get("DB_PASSWORD") or "",
+            "HOST": os.environ.get("POSTGRES_HOST") or os.environ.get("DB_HOST") or "db",
+            "PORT": os.environ.get("POSTGRES_PORT") or os.environ.get("DB_PORT") or "5432",
         }
     }
 else:
